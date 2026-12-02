@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragon's Dogma 2 — Companheiro de Campanha PT-BR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <path d="M14 2L24.5 8v12L14 26 3.5 20V8L14 2Z" stroke="currentColor" stroke-width="1.4" fill="rgba(212,175,55,0.08)" />
+            <path d="M14 6.2L19.5 14 14 21.8 8.5 14 14 6.2Z" stroke="currentColor" stroke-width="1.3" fill="rgba(212,175,55,0.18)" />
+            <circle cx="14" cy="14" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Dragon's Dogma 2</span>
+          <span class="brand-sub" data-i18n="brandSub">Companheiro de Campanha · PT-BR</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Navegação principal" data-i18n-aria="navAria">
+        <button class="nav-tab active" data-tab="campaign" type="button" role="tab" aria-selected="true">
+          <div class="nav-tab-top">
+            <span class="nav-tab-label">
+              <span class="nav-icon" aria-hidden="true">⚔️</span>
+              <span data-i18n="tabCampaign">Campanha</span>
+            </span>
+            <span class="nav-count" id="nav-campaign-count">0/68</span>
+          </div>
+          <div class="hud-progress-track" aria-hidden="true">
+            <div class="hud-progress-fill fill-gold" id="bar-campaign-fill" style="width: 0%"></div>
+          </div>
+        </button>
+
+        <button class="nav-tab" data-tab="crystals" type="button" role="tab" aria-selected="false">
+          <div class="nav-tab-top">
+            <span class="nav-tab-label">
+              <span class="nav-icon" aria-hidden="true">🔮</span>
+              <span data-i18n="tabCrystals">Cristais</span>
+            </span>
+            <span class="nav-count" id="nav-crystals-count">0/7</span>
+          </div>
+          <div class="hud-progress-track" aria-hidden="true">
+            <div class="hud-progress-fill fill-gold" id="bar-crystals-fill" style="width: 0%"></div>
+          </div>
+        </button>
+      </nav>
+
+      <div class="top-right">
+        <button
+          type="button"
+          id="btn-hud-missables"
+          class="missable-summary"
+          title="Filtrar missões perdíveis ou com prazo"
+          data-i18n-title="hudMissablesTitle"
+        >
+          <div class="missable-summary-top">
+            <span class="missable-label">
+              <span class="dot-red" aria-hidden="true"></span>
+              <span data-i18n="hudMissables">Perdíveis</span>
+            </span>
+            <strong id="hud-missable-text">0/54</strong>
+          </div>
+          <div class="hud-progress-track track-crimson" aria-hidden="true">
+            <div class="hud-progress-fill fill-crimson" id="bar-missable-fill" style="width: 0%"></div>
+          </div>
+        </button>
+
+        <span id="autosave-status" class="autosave-status" role="status" aria-live="polite" title="Salvamento automático no navegador" data-i18n-title="autosaveTitle">
+          Salvo
+        </span>
+
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <div class="options-wrap">
+          <button id="btn-options" class="btn-options" type="button" aria-haspopup="true" aria-expanded="false">
+            <span aria-hidden="true">⚙</span> <span data-i18n="btnOptions">Opções</span>
+          </button>
+          <div id="options-menu" class="options-menu hidden" role="menu">
+            <button id="opt-intro" class="menu-item" type="button" role="menuitem">
+              <span aria-hidden="true">📜</span> <span data-i18n="optIntro">Regras do Guia</span>
+            </button>
+            <label class="menu-item menu-check">
+              <input id="toggle-en-names" type="checkbox" />
+              <span data-i18n="optAltTitles">Mostrar nomes em inglês (EN)</span>
+            </label>
+            <div class="menu-sep"></div>
+            <button id="btn-export" class="menu-item" type="button" role="menuitem">
+              <span aria-hidden="true">⬇</span> <span data-i18n="optExport">Exportar progresso (JSON)</span>
+            </button>
+            <button id="btn-import" class="menu-item" type="button" role="menuitem">
+              <span aria-hidden="true">⬆</span> <span data-i18n="optImport">Importar progresso (JSON)</span>
+            </button>
+            <input id="file-import" type="file" accept=".json,application/json" class="hidden" />
+            <div class="menu-sep"></div>
+            <button id="btn-reset" class="menu-item menu-item-danger" type="button" role="menuitem">
+              <span aria-hidden="true">✕</span> <span data-i18n="optReset">Resetar progresso</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: CAMPANHA ÚNICA (SIDEBAR + PAINEL DE MISSÃO) -->
+  <section id="tab-campaign" class="workspace-split">
+    <div class="list-pane" id="list-pane">
+      <div class="list-controls">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="campaign-search"
+            class="search-input"
+            type="search"
+            placeholder="Buscar missão, NPC, vocação ou item..."
+            data-i18n-placeholder="searchPlaceholder"
+            autocomplete="off"
+          />
+          <button id="campaign-search-clear" class="search-clear hidden" type="button" aria-label="Limpar busca" data-i18n-aria="searchClearAria">✕</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="segmented" role="group" aria-label="Filtrar missões" data-i18n-aria="filterGroupAria">
+            <button class="seg-btn active" data-filter="all" type="button" data-i18n="filterAll">Todas</button>
+            <button class="seg-btn seg-red" data-filter="missable" type="button" data-i18n="filterMissable">Perdíveis</button>
+            <button class="seg-btn" data-filter="pending" type="button" data-i18n="filterPending">Pendentes</button>
+          </div>
+
+          <button id="btn-jump-current" class="btn-jump-current" type="button" title="Ir para a próxima missão pendente" data-i18n-title="jumpCurrentTitle">
+            <span aria-hidden="true">↳</span> <span data-i18n="jumpCurrent">Ir para atual</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="campaign-list" class="campaign-list"></div>
+    </div>
+
+    <aside class="detail-pane" id="detail-pane" aria-label="Passo a passo da missão" data-i18n-aria="detailPaneAria">
+      <div class="detail-mobile-bar">
+        <button id="btn-detail-back" class="btn-detail-back" type="button" data-i18n="mobileBack">← Voltar para a lista de missões</button>
+      </div>
+      <div id="detail-content" class="detail-content"></div>
+    </aside>
+  </section>
+
+  <!-- VIEW 2: PORTACRISTAIS -->
+  <section id="tab-crystals" class="crystals-view hidden">
+    <div class="crystals-inner">
+      <div class="crystals-hero-card">
+        <div class="crystals-head">
+          <div>
+            <div class="crystals-eyebrow" data-i18n="crystalsEyebrow">Rede de Teleporte · Pedras Barca</div>
+            <h1 id="pc-title" class="crystals-title">Portacristais Portáteis (7 na 1ª Campanha)</h1>
+            <p id="pc-intro" class="crystals-intro"></p>
+          </div>
+          <div class="crystals-progress-box">
+            <span id="pc-progress-text" class="crystals-progress">0 de 7 encontrados</span>
+            <div class="hud-progress-track track-wide" aria-hidden="true">
+              <div class="hud-progress-fill fill-gold" id="bar-pc-page-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="portcrystals-container" class="crystals-list"></div>
+
+      <div class="crystals-subhead">
+        <h2 data-i18n="crystalsSubheadTitle">Portacristais Fixos &amp; Melhores Lugares para Colocar os Seus</h2>
+        <p data-i18n="crystalsSubheadDesc">Os fixos já existem no mapa (basta chegar perto para ativar). Os portáteis você pode posicionar e recolher quando quiser.</p>
+      </div>
+      <div id="fixed-crystals-container" class="fixed-crystals-list"></div>
+    </div>
+  </section>
+
+  <!-- MODAL: REGRAS DO GUIA -->
+  <div id="intro-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="intro-modal-title">
+    <div class="modal-box modal-wide">
+      <div class="modal-header-row">
+        <h3 id="intro-modal-title" data-i18n="introModalTitle">Regras Essenciais Antes de Começar (DD2)</h3>
+        <button id="btn-intro-close" class="btn-close" type="button" aria-label="Fechar" data-i18n-aria="closeAria">✕</button>
+      </div>
+      <div id="intro-content" class="intro-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESETAR PROGRESSO -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <h3 id="reset-modal-title" data-i18n="resetTitle">Resetar progresso</h3>
+      <p class="modal-desc" data-i18n="resetDesc">
+        Escolha se deseja apenas desmarcar as caixas (mantendo suas anotações pessoais) ou apagar tudo.
+      </p>
+      <div class="modal-actions">
+        <button id="btn-reset-checks" class="btn-modal" type="button" data-i18n="resetChecks">
+          Desmarcar caixas (manter anotações)
+        </button>
+        <button id="btn-reset-all" class="btn-modal btn-modal-danger" type="button" data-i18n="resetAll">
+          Apagar tudo (caixas e anotações)
+        </button>
+        <button id="btn-reset-cancel" class="btn-modal btn-modal-ghost" type="button" data-i18n="resetCancel">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="campaign-data.js"></script>
+  <script src="campaign-data-en.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
