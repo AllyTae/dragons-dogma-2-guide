@@ -1969,89 +1969,66 @@ window.DD2_CAMPAIGN = {
   ],
 
   portcrystals: {
-    title: "Portacristais Portáteis (7 na 1ª Campanha)",
-    intro: "Você pode posicionar até 10 Portacristais portáteis pelo mapa (e recolher quando quiser para mudar de lugar). O mapa já possui 6 Portacristais fixos na campanha normal (+ 3 exclusivos no Pós-Jogo), e a Pedra Barca Eterna (teleporte infinito) é recebida automaticamente do Capitão Brant na missão 'Trono do Sovran'. Nunca tente falsificar Portacristais no Ibrahim — a cópia vira um 'Partcrystal' inútil.",
+    title: "Portacristais Portáteis",
+    intro: "7 portáteis na 1ª campanha (limite de 10 no mapa). A Pedra Barca Eterna é ganha com Brant em 'Trono do Sovran'. Nunca falsifique no Ibrahim.",
     items: [
       {
         id: "pc-monster-culling",
-        titlePt: "1. Recompensa do Capitão Brant — 'Expurgo de Monstros'",
+        titlePt: "1 · Expurgo de Monstros",
         missable: false,
-        summary: "Entregue automaticamente pelo Capitão Brant em Vernworth ao concluir a missão principal 'Expurgo de Monstros' (Ato 2)."
+        summary: "Recompensa de Brant ao concluir a missão (Ato 2)."
       },
       {
         id: "pc-elves",
-        titlePt: "2. Missão dos Elfos — 'Um Teste de Arquearia'",
+        titlePt: "2 · Um Teste de Arquearia",
         missable: true,
-        summary: "PERDÍVEL: Conclua 'Presente do Arco' e depois salve Doireann do Ogro na Câmara Ancestral em 'Um Teste de Arquearia' (fale com Taliesin no Bosque Sagrado)."
+        summary: "Salve Doireann e fale com Taliesin (Bosque Sagrado)."
       },
       {
         id: "pc-griffin-nest",
-        titlePt: "3. Ninho do Grifo na Floresta (Pântanos Nebulosos)",
+        titlePt: "3 · Ninho do Grifo",
         missable: false,
-        summary: "Caído no chão dentro do Ninho do Grifo na borda sul/sudoeste dos Pântanos Nebulosos — bem ao lado da área onde você salva Sor Gregor em 'Até que a Morte nos Separe'."
+        summary: "No chão do ninho, sul dos Pântanos Nebulosos."
       },
       {
         id: "pc-brant",
-        titlePt: "4. Recompensa do Capitão Brant — 'Banquete de Enganos'",
+        titlePt: "4 · Banquete de Enganos",
         missable: false,
-        summary: "Entregue automaticamente pelo Capitão Brant à noite na taberna de Vernworth após concluir a coroação em 'Banquete de Enganos' (final do Ato 2)."
+        summary: "Recompensa de Brant após a coroação (Ato 2)."
       },
       {
         id: "pc-sphinx-madness",
-        titlePt: "5. Esfinge — Enigma da Loucura (Santuário da Montanha)",
+        titlePt: "5 · Esfinge — Loucura",
         missable: true,
-        summary: "PERDÍVEL: No Santuário da Montanha, resolva o 2º enigma da Esfinge ('Enigma da Loucura' — coloque seu próprio Peão principal no pedestal) e abra o baú."
+        summary: "2º enigma no Santuário da Montanha (coloque seu Peão)."
       },
       {
         id: "pc-sphinx-conviction",
-        titlePt: "6. Esfinge — Enigma da Convicção (Duplicando 1 Portacristal)",
+        titlePt: "6 · Esfinge — Convicção",
         missable: true,
-        summary: "PERDÍVEL: No 4º enigma ('Enigma da Convicção'), entregue 1 Portacristal portátil seu (use o que acabou de ganhar no Enigma 2!) — ela devolve o original E coloca uma cópia funcional no baú."
+        summary: "4º enigma: entregue 1 Portacristal para duplicá-lo."
       },
       {
         id: "pc-dragonforged",
-        titlePt: "7. Loja de O Forjado pelo Dragão (20 Cristais de Vida de Wyrm)",
+        titlePt: "7 · O Forjado pelo Dragão",
         missable: false,
-        summary: "Vendido por 20x Cristal de Vida de Wyrm na caverna de O Forjado pelo Dragão no Santuário da Costa da Baía (nordeste de Bakbattahl, visitado no Ato 4)."
+        summary: "Loja na Costa da Baía (20 Cristais de Vida de Wyrm)."
       }
     ],
     fixedItems: [
-      {
-        name: "Fixo 1 · Melve",
-        desc: "Junto aos estábulos ao lado da Casa de Ulrika. Basta encostar uma vez ao visitar a vila no Ato 1."
-      },
-      {
-        name: "Fixo 2 · Vernworth (Capital)",
-        desc: "Do lado de fora do prédio da Grande Pedra da Fenda de Vermund. Ative logo que chegar à capital."
-      },
-      {
-        name: "Fixo 3 · Vila de Harve (Costa Sudoeste)",
-        desc: "Na ponta sudoeste da vila, bem próximo à praia."
-      },
-      {
-        name: "Fixo 4 · Vila de Descanso",
-        desc: "No centro da vila de fronteira (Checkpoint Rest Town), ao sul da pousada e perto da Pedra da Fenda."
-      },
-      {
-        name: "Fixo 5 · Bakbattahl (Capital de Battahl)",
-        desc: "Na avenida principal perto do Bairro Comercial, logo após entrar na cidade. Não gaste portátil aqui."
-      },
-      {
-        name: "Fixo 6 · Acampamento da Ilha Vulcânica",
-        desc: "Logo ao sul da entrada norte do acampamento, entre duas balistas. Não gaste portátil aqui."
-      },
-      {
-        name: "Fixos do Pós-Jogo · Mundo Desamarrado",
-        desc: "Santuário do Fundo do Mar (a leste do santuário — ative este primeiro!), Bosque Sagrado (lado norte — não é fixo antes do Pós-Jogo!) e Ilha Vulcânica de Agamen (trilha costeira a sudeste de Bakbattahl)."
-      },
-      {
-        name: "Onde Colocar Primeiro · Prioridade Alta",
-        desc: "1º Bosque Sagrado (não tem cristal fixo na campanha normal nem carroça); 2º Santuário da Montanha / Campo de Batalha Antigo (Esfinge Parte 1 e resgate de Hugo); 3º Santuário da Fronteira (Esfinge Parte 2)."
-      },
-      {
-        name: "Onde Colocar Depois · Apoio e Reta Final",
-        desc: "4º Sítio de Escavação (extremo sudeste, útil na reta final e evacuação); 5º Casa do Caminhante do Vento / Profundezas Caliginosas (Forja Anã de Gautstafr e Medusa); 6º Santuário da Costa da Baía (O Forjado pelo Dragão) ou A Vila Sem Nome."
-      }
+      { name: "Melve", desc: "estábulos ao lado da Casa de Ulrika" },
+      { name: "Vernworth", desc: "frente à Grande Pedra da Fenda" },
+      { name: "Vila de Harve", desc: "ponta sudoeste perto da praia" },
+      { name: "Vila de Descanso", desc: "centro, perto da Pedra da Fenda" },
+      { name: "Bakbattahl", desc: "avenida principal (Bairro Comercial)" },
+      { name: "Ilha Vulcânica", desc: "entrada norte do acampamento, entre balistas" },
+      { name: "+ 3 no Pós-Jogo", desc: "Santuário do Fundo do Mar, Bosque Sagrado e Agamen" },
+      { name: "1. Bosque Sagrado", desc: "sem cristal fixo nem carroça" },
+      { name: "2. Santuário da Montanha", desc: "Esfinge (Parte 1) e Campo de Batalha" },
+      { name: "3. Santuário da Fronteira", desc: "Esfinge (Parte 2)" },
+      { name: "4. Sítio de Escavação", desc: "extremo sudeste e evacuação" },
+      { name: "5. Caminhante do Vento", desc: "Forja Anã e Medusa" },
+      { name: "6. Costa da Baía ou Vila Sem Nome", desc: "Forjado pelo Dragão / leste" }
     ]
   }
 };
