@@ -3,24 +3,76 @@
 
   var STORAGE_KEY = "dd2_campaign_checklist_v1";
 
+  var ICONS = {
+    checkCircleFilled:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' +
+      '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>' +
+      "</svg>",
+    circleOutline:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9"/>' +
+      "</svg>",
+    warning:
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>' +
+      '<line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>' +
+      "</svg>",
+    hourglass:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M5 22h14"/><path d="M5 2h14"/>' +
+      '<path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/>' +
+      '<path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>' +
+      "</svg>",
+    arrowBack:
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>' +
+      "</svg>",
+    arrowForward:
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>' +
+      "</svg>",
+    externalLink:
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>' +
+      "</svg>",
+    diamond:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/>' +
+      "</svg>",
+    bed:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>' +
+      "</svg>",
+    coin:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 2s2.5.5 2.5 2a2.5 2.5 0 0 1-5 0"/>' +
+      "</svg>",
+    scroll:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' +
+      "</svg>",
+    eye:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>' +
+      "</svg>",
+    info:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>' +
+      "</svg>"
+  };
+
   var UI_I18N = {
     pt: {
       htmlLang: "pt-BR",
-      pageTitle: "Dragon's Dogma 2 — Companheiro de Campanha PT-BR",
-      brandSub: "Companheiro de Campanha · PT-BR",
+      pageTitle: "Dragon's Dogma 2 — Guia de Campanha",
+      brandSub: "Guia de Campanha",
       navAria: "Navegação principal",
       tabCampaign: "Campanha",
       tabCrystals: "Cristais",
-      hudMissables: "Perdíveis",
-      hudMissablesTitle: "Filtrar missões perdíveis ou com prazo",
       autosaveTitle: "Salvamento automático no navegador",
       btnOptions: "Opções",
-      optIntro: "Regras do Guia",
-      optAltTitles: "Mostrar nomes em inglês (EN)",
-      optExport: "Exportar progresso (JSON)",
-      optImport: "Importar progresso (JSON)",
-      optReset: "Resetar progresso",
-      searchPlaceholder: "Buscar missão, NPC, vocação ou item...",
+      sidebarProgressLabel: "Progresso da Campanha",
+      searchPlaceholder: "Buscar missão, NPC ou região...",
       searchClearAria: "Limpar busca",
       filterGroupAria: "Filtrar missões",
       filterAll: "Todas",
@@ -30,76 +82,77 @@
       jumpCurrentTitle: "Ir para a próxima missão pendente",
       detailPaneAria: "Passo a passo da missão",
       mobileBack: "← Voltar para a lista de missões",
+
       crystalsEyebrow: "Rede de Teleporte · Pedras Barca",
-      crystalsSubheadTitle: "Portacristais Fixos & Melhores Lugares para Colocar os Seus",
-      crystalsSubheadDesc: "Os fixos já existem no mapa (basta chegar perto para ativar). Os portáteis você pode posicionar e recolher quando quiser.",
-      introModalTitle: "Regras Essenciais Antes de Começar (DD2)",
-      closeAria: "Fechar",
+      crystalsCollectedLabel: "Coletados",
+      crystalsListTitle: "7 Portacristais Portáteis",
+      crystalsFixedTitle: "Portacristais Fixos",
+      crystalsFixedDesc: "Já existem no mapa — aproxime-se para ativar.",
+      crystalsBestTitle: "Melhores Lugares para Posicionar",
+      crystalsBestDesc: "Priorize pontos distantes sem viagem de carroça.",
+
+      optionsEyebrow: "Configurações & Guia",
+      optionsTitle: "Opções e Regras do Guia",
+      optionsBack: "Voltar ao guia",
+      optionsRulesTitle: "Regras Essenciais (Sem Spoilers)",
+      optionsPrefsTitle: "Preferências e Backup",
+      optAltTitles: "Mostrar nomes em inglês (EN)",
+      optAltTitlesDesc: "Exibe o título original em inglês abaixo do nome em português.",
+      optExport: "Exportar progresso (JSON)",
+      optImport: "Importar progresso (JSON)",
+      optReset: "Resetar progresso",
       resetTitle: "Resetar progresso",
-      resetDesc: "Escolha se deseja apenas desmarcar as caixas (mantendo suas anotações pessoais) ou apagar tudo.",
-      resetChecks: "Desmarcar caixas (manter anotações)",
-      resetAll: "Apagar tudo (caixas e anotações)",
+      resetSubDesc: "Reinicie suas marcações para uma nova campanha (New Game+).",
+      resetDesc: "Escolha se deseja apenas desmarcar as caixas (mantendo seus dados salvos) ou apagar tudo.",
+      resetChecks: "Desmarcar caixas (manter dados)",
+      resetAll: "Apagar tudo",
       resetCancel: "Cancelar",
 
       savedDefault: "Salvo",
       savedPrefix: "Salvo",
-      noteSavedPrefix: "Nota salva",
       backupImportedPrefix: "Backup importado",
       checksClearedPrefix: "Caixas desmarcadas",
       resetDonePrefix: "Resetado",
       storageBlocked: "Armazenamento bloqueado",
       saveError: "Erro ao salvar",
 
-      crystalsFound: function (done, total) {
-        return done + " de " + total + " encontrados";
+      crystalsFound: function (pct, done, total) {
+        return pct + "% · " + done + " de " + total;
       },
 
-      tagTimed: "Perdível · Prazo",
-      tagHighRisk: "Muito fácil perder",
+      tagTimed: "Prazo Real",
       tagMissable: "Perdível",
-      tagMain: "Principal",
       tagSafe: "Permanente",
 
-      badgeTimed: "Perdível · Com Prazo",
-      badgeHighRisk: "Perdível · Muito fácil perder",
-      badgeMissable: "Perdível",
-      badgeMain: "Missão Principal",
-      badgeSide: "Secundária",
-
-      noteIndicatorTitle: "Possui anotação pessoal",
       checkboxAria: function (title) { return "Marcar " + title; },
       emptyFilter: "Nenhuma missão encontrada com esse filtro ou busca.",
       emptySelect: "Selecione uma missão na lista ao lado.",
 
       checkpointSafe: "Seguro avançar",
       checkpointMissing: function (pending, total) {
-        return "Faltam " + pending + " de " + total;
+        return "Faltam " + pending + " de " + total + " missões perdíveis pendentes antes deste marco.";
       },
 
       questWord: "Missão",
       ofWord: "de",
-      btnCompleted: "Missão concluída",
-      btnMarkComplete: "Marcar como concluída",
-      headingCutoff: "Ponto de corte / Prazo",
+      headingCutoff: "Prazo / Ponto de Corte",
       headingPrereq: "Pré-requisito pendente",
-      headingPrepare: "Prepare antes de sair",
-      headingStepsDetailed: "Passo a passo (sem spoilers)",
+      headingPrepare: "Prepare antes de ir",
+      headingStepsDetailed: "Passo a passo",
       headingStepsSimple: "Roteiro pelo mapa",
       headingPitfalls: "Atenção / Como não falhar",
-      headingWhereToStart: "Onde iniciar",
-      wikiLinkText: "Consultar na Wiki Oficial",
-      headingItems: "Itens & Recompensas",
-      headingJournal: "Diário do Nascen",
-      noteSavedLabel: "✓ Nota salva",
-      noteCloseLabel: "Fechar",
-      noteAddLabel: "+ Anotação pessoal",
-      notePlaceholderHint: "Guarde lembretes rápidos desta missão (ex: onde pegou sua 1ª moeda ou itens no baú).",
-      noteTextareaPlaceholder: "Anotação pessoal desta missão (ex: onde peguei o 1º Símbolo do Buscador)...",
+      headingDetails: "Detalhes da Missão",
+      metaRegionLabel: "Região / Ato",
+      metaContactLabel: "Contato / Onde iniciar",
+      metaRewardsLabel: "Itens & Recompensas",
+      metaRewardsEmpty: "Progresso de história e recompensas padrão da missão.",
+      wikiLinkText: "Consultar na Wiki",
+
+      btnCompleted: "Missão concluída",
+      btnMarkComplete: "Marcar concluída",
       seqNavAria: "Navegação entre missões",
-      seqPrevLabel: "← Missão anterior",
-      seqNextLabel: "Próxima missão →",
-      seqStartFallback: "Início da campanha",
-      seqEndFallback: "Fim da campanha",
+      seqPrevLabel: "Missão anterior",
+      seqNextLabel: "Próxima missão",
 
       exportFilename: function (dateStr) { return "dd2-checklist-progresso-" + dateStr + ".json"; },
       importInvalidAlert: "Arquivo JSON inválido ou incompatível.",
@@ -108,21 +161,15 @@
 
     en: {
       htmlLang: "en",
-      pageTitle: "Dragon's Dogma 2 — Campaign Companion (EN)",
-      brandSub: "Campaign Companion · EN",
+      pageTitle: "Dragon's Dogma 2 — Campaign Guide",
+      brandSub: "Campaign Guide",
       navAria: "Primary navigation",
       tabCampaign: "Campaign",
       tabCrystals: "Portcrystals",
-      hudMissables: "Missables",
-      hudMissablesTitle: "Filter missable or timed quests",
       autosaveTitle: "Automatic browser save",
       btnOptions: "Options",
-      optIntro: "Guide Rules",
-      optAltTitles: "Show Portuguese titles (PT-BR)",
-      optExport: "Export progress (JSON)",
-      optImport: "Import progress (JSON)",
-      optReset: "Reset progress",
-      searchPlaceholder: "Search quest, NPC, vocation, or item...",
+      sidebarProgressLabel: "Campaign Progress",
+      searchPlaceholder: "Search quest, NPC, or region...",
       searchClearAria: "Clear search",
       filterGroupAria: "Filter quests",
       filterAll: "All",
@@ -132,76 +179,77 @@
       jumpCurrentTitle: "Jump to the next pending quest",
       detailPaneAria: "Quest walkthrough",
       mobileBack: "← Back to quest list",
+
       crystalsEyebrow: "Teleport Network · Ferrystones",
-      crystalsSubheadTitle: "Fixed Portcrystals & Best Spots to Place Yours",
-      crystalsSubheadDesc: "Fixed Portcrystals already exist on the map (just get close to activate). Portable ones can be placed and picked up anytime.",
-      introModalTitle: "Essential Rules Before You Begin (DD2)",
-      closeAria: "Close",
+      crystalsCollectedLabel: "Collected",
+      crystalsListTitle: "7 Portable Portcrystals",
+      crystalsFixedTitle: "Fixed Portcrystals",
+      crystalsFixedDesc: "Already on the map — just get close to activate.",
+      crystalsBestTitle: "Best Placement Spots",
+      crystalsBestDesc: "Prioritize distant locations without oxcart routes.",
+
+      optionsEyebrow: "Settings & Guide",
+      optionsTitle: "Options & Guide Rules",
+      optionsBack: "Back to guide",
+      optionsRulesTitle: "Essential Rules (Spoiler-Free)",
+      optionsPrefsTitle: "Preferences & Backup",
+      optAltTitles: "Show Portuguese titles (PT-BR)",
+      optAltTitlesDesc: "Displays the Portuguese title alongside the English quest title.",
+      optExport: "Export progress (JSON)",
+      optImport: "Import progress (JSON)",
+      optReset: "Reset progress",
       resetTitle: "Reset progress",
-      resetDesc: "Choose whether to clear only the checkboxes (keeping your personal notes) or erase everything.",
-      resetChecks: "Uncheck boxes (keep notes)",
-      resetAll: "Erase everything (checks & notes)",
+      resetSubDesc: "Clear your checkmarks for a new run (New Game+).",
+      resetDesc: "Choose whether to clear only the checkboxes (keeping saved data) or erase everything.",
+      resetChecks: "Uncheck boxes (keep data)",
+      resetAll: "Erase everything",
       resetCancel: "Cancel",
 
       savedDefault: "Saved",
       savedPrefix: "Saved",
-      noteSavedPrefix: "Note saved",
       backupImportedPrefix: "Backup imported",
       checksClearedPrefix: "Checkboxes cleared",
       resetDonePrefix: "Reset",
       storageBlocked: "Storage blocked",
       saveError: "Save error",
 
-      crystalsFound: function (done, total) {
-        return done + " of " + total + " found";
+      crystalsFound: function (pct, done, total) {
+        return pct + "% · " + done + " of " + total;
       },
 
-      tagTimed: "Missable · Timed",
-      tagHighRisk: "High Risk",
+      tagTimed: "Timed",
       tagMissable: "Missable",
-      tagMain: "Main",
       tagSafe: "Permanent",
 
-      badgeTimed: "Missable · Timed",
-      badgeHighRisk: "Missable · High Risk",
-      badgeMissable: "Missable",
-      badgeMain: "Main Quest",
-      badgeSide: "Side Quest",
-
-      noteIndicatorTitle: "Has personal note",
       checkboxAria: function (title) { return "Toggle " + title; },
       emptyFilter: "No quests match this filter or search.",
       emptySelect: "Select a quest from the list.",
 
       checkpointSafe: "Safe to proceed",
       checkpointMissing: function (pending, total) {
-        return pending + " of " + total + " remaining";
+        return pending + " of " + total + " missable quests pending before this cutoff.";
       },
 
       questWord: "Quest",
       ofWord: "of",
-      btnCompleted: "Quest completed",
-      btnMarkComplete: "Mark as completed",
-      headingCutoff: "Cutoff / Time Limit",
+      headingCutoff: "Deadline / Cutoff",
       headingPrereq: "Pending Prerequisite",
-      headingPrepare: "Prepare Before Heading Out",
-      headingStepsDetailed: "Step-by-Step (Spoiler-Free)",
+      headingPrepare: "Prepare Before Going",
+      headingStepsDetailed: "Step-by-Step",
       headingStepsSimple: "Map Walkthrough",
       headingPitfalls: "Warning / How Not to Fail",
-      headingWhereToStart: "Where to Start",
-      wikiLinkText: "Open Official Wiki",
-      headingItems: "Key Items & Rewards",
-      headingJournal: "Arisen's Journal",
-      noteSavedLabel: "✓ Note saved",
-      noteCloseLabel: "Close",
-      noteAddLabel: "+ Personal note",
-      notePlaceholderHint: "Keep quick reminders for this quest (e.g., where you found your 1st token or items in storage).",
-      noteTextareaPlaceholder: "Personal note for this quest (e.g., where I grabbed my 1st Seeker's Token)...",
+      headingDetails: "Quest Details",
+      metaRegionLabel: "Region / Act",
+      metaContactLabel: "Contact / Where to Start",
+      metaRewardsLabel: "Key Items & Rewards",
+      metaRewardsEmpty: "Story progression and standard quest rewards.",
+      wikiLinkText: "Open Wiki",
+
+      btnCompleted: "Quest completed",
+      btnMarkComplete: "Mark completed",
       seqNavAria: "Quest navigation",
-      seqPrevLabel: "← Previous quest",
-      seqNextLabel: "Next quest →",
-      seqStartFallback: "Start of campaign",
-      seqEndFallback: "End of campaign",
+      seqPrevLabel: "Previous quest",
+      seqNextLabel: "Next quest",
 
       exportFilename: function (dateStr) { return "dd2-checklist-progress-" + dateStr + ".json"; },
       importInvalidAlert: "Invalid or incompatible JSON file.",
@@ -224,21 +272,19 @@
   var questIndexById = Object.create(null);
   var stageByQuestId = Object.create(null);
   var allQuests = [];
-  var missableQuests = [];
   var portcrystalItems = [];
 
   // Ephemeral UI state
   var ui = {
     activeTab: "campaign",
+    lastMainTab: "campaign",
     selectedQuestId: null,
     filter: "all",
     search: "",
-    openNotes: {},
     mobileDetailOpen: false
   };
 
   var storageBlocked = false;
-  var noteSaveTimer = null;
   var pulseTimer = null;
 
   function t(key) {
@@ -269,10 +315,6 @@
           allQuests.push(entry);
         }
       });
-    });
-
-    missableQuests = allQuests.filter(function (q) {
-      return q.missable || q.timed;
     });
 
     portcrystalItems = CAMPAIGN.portcrystals.items;
@@ -327,16 +369,19 @@
     }
   }
 
-  function readQueryLangOverride() {
+  function readQueryParams() {
+    var result = { lang: null, tab: null };
     try {
-      if (!window.location || !window.location.search) return null;
+      if (!window.location || !window.location.search) return result;
       var params = new URLSearchParams(window.location.search);
       var qLang = params.get("lang");
-      if (qLang === "en" || qLang === "pt") return qLang;
+      if (qLang === "en" || qLang === "pt") result.lang = qLang;
+      var qTab = params.get("tab");
+      if (qTab === "campaign" || qTab === "crystals" || qTab === "options") result.tab = qTab;
     } catch (err) {
       // Ignore environments without URLSearchParams
     }
-    return null;
+    return result;
   }
 
   function isChecked(id) {
@@ -364,8 +409,9 @@
 
   function updateAutosaveIndicator(ok, text) {
     var statusEl = document.getElementById("autosave-status");
-    if (!statusEl) return;
-    statusEl.textContent = text;
+    var textEl = document.getElementById("autosave-text");
+    if (!statusEl || !textEl) return;
+    textEl.textContent = text;
     if (!ok) {
       statusEl.classList.add("is-error");
       statusEl.classList.remove("pulse");
@@ -416,9 +462,9 @@
     });
 
     if (!storageBlocked) {
-      var statusEl = document.getElementById("autosave-status");
-      if (statusEl) {
-        statusEl.textContent = state.lastSaved
+      var textEl = document.getElementById("autosave-text");
+      if (textEl) {
+        textEl.textContent = state.lastSaved
           ? (t("savedPrefix") + " " + formatTime(state.lastSaved))
           : t("savedDefault");
       }
@@ -431,7 +477,7 @@
     state.lang = normalized;
     rebuildCampaignIndex();
     applyStaticTranslations();
-    renderIntroModalContent();
+    renderRulesContent();
     refreshAllDynamicViews(false);
     if (persist !== false) {
       saveState(t("savedPrefix") + " " + formatTime());
@@ -456,35 +502,50 @@
 
   function updateHud() {
     var totalDone = allQuests.filter(function (q) { return isChecked(q.id); }).length;
-    var missDone = missableQuests.filter(function (q) { return isChecked(q.id); }).length;
+    var totalPct = calcPercent(totalDone, allQuests.length);
     var pcDone = portcrystalItems.filter(function (p) { return isChecked(p.id); }).length;
+    var pcPct = calcPercent(pcDone, portcrystalItems.length);
 
     document.getElementById("nav-campaign-count").textContent = totalDone + "/" + allQuests.length;
     document.getElementById("nav-crystals-count").textContent = pcDone + "/" + portcrystalItems.length;
-    document.getElementById("hud-missable-text").textContent = missDone + "/" + missableQuests.length;
-    document.getElementById("pc-progress-text").textContent = t("crystalsFound")(pcDone, portcrystalItems.length);
 
-    setBarWidth("bar-campaign-fill", calcPercent(totalDone, allQuests.length));
-    setBarWidth("bar-crystals-fill", calcPercent(pcDone, portcrystalItems.length));
-    setBarWidth("bar-missable-fill", calcPercent(missDone, missableQuests.length));
-    setBarWidth("bar-pc-page-fill", calcPercent(pcDone, portcrystalItems.length));
+    document.getElementById("sidebar-progress-text").textContent = totalPct + "% · " + totalDone + "/" + allQuests.length;
+    setBarWidth("bar-campaign-fill", totalPct);
+    var sbProg = document.getElementById("sidebar-progressbar");
+    if (sbProg) sbProg.setAttribute("aria-valuenow", String(totalPct));
+
+    document.getElementById("pc-progress-text").textContent = t("crystalsFound")(pcPct, pcDone, portcrystalItems.length);
+    setBarWidth("bar-pc-page-fill", pcPct);
+    var pcProg = document.getElementById("pc-progressbar");
+    if (pcProg) pcProg.setAttribute("aria-valuenow", String(pcPct));
   }
 
-  function renderIntroModalContent() {
+  function getRuleAppearance(idx) {
+    if (idx === 0) return { cls: "", icon: ICONS.coin };
+    if (idx === 1) return { cls: "is-amber", icon: ICONS.hourglass };
+    if (idx === 2) return { cls: "", icon: ICONS.bed };
+    if (idx === 3) return { cls: "", icon: ICONS.scroll };
+    if (idx === 4) return { cls: "is-crimson", icon: ICONS.eye };
+    return { cls: "", icon: ICONS.info };
+  }
+
+  function renderRulesContent() {
     var container = document.getElementById("intro-content");
-    var cardsHtml = CAMPAIGN.intro.cards
-      .map(function (c) {
+    if (!container) return;
+    container.innerHTML = CAMPAIGN.intro.cards
+      .map(function (c, idx) {
+        var meta = getRuleAppearance(idx);
         return (
-          '<div class="intro-item">' +
-          "<h4>" + escapeHtml(c.heading) + "</h4>" +
-          "<p>" + escapeHtml(c.body) + "</p>" +
-          "</div>"
+          '<article class="rule-card ' + meta.cls + '">' +
+          '<span class="rule-icon">' + meta.icon + "</span>" +
+          '<div class="rule-copy">' +
+          '<span class="rule-title">' + escapeHtml(c.heading) + "</span>" +
+          '<p class="rule-desc">' + escapeHtml(c.body) + "</p>" +
+          "</div>" +
+          "</article>"
         );
       })
       .join("");
-    container.innerHTML =
-      '<p class="intro-lead">' + escapeHtml(CAMPAIGN.intro.lead) + "</p>" +
-      '<div class="intro-grid">' + cardsHtml + "</div>";
   }
 
   function matchesQuestFilter(q) {
@@ -503,8 +564,7 @@
           (q.prepare || []).join(" "),
           (q.steps || []).join(" "),
           (q.pitfalls || []).join(" "),
-          (q.items || []).join(" "),
-          state.notes[q.id] || ""
+          (q.items || []).join(" ")
         ].join(" ")
       );
       if (haystack.indexOf(needle) === -1) return false;
@@ -515,47 +575,39 @@
   function buildQuestRowHtml(q) {
     var checked = isChecked(q.id);
     var isSelected = ui.selectedQuestId === q.id;
-    var isMissable = Boolean(q.missable || q.timed);
     var classes = ["quest-row"];
-    if (q.category === "main") classes.push("is-main");
-    if (isMissable) classes.push("is-missable");
     if (checked) classes.push("is-checked");
     if (isSelected) classes.push("is-selected");
 
     var num = String(questIndexById[q.id]).padStart(2, "0");
 
+    // Maximum 1 discreet state pill when critical (Timed or Missable)
     var tagHtml = "";
     if (q.timed) {
-      tagHtml = '<span class="quest-row-tag tag-timed"><span class="tag-glyph" aria-hidden="true">⏳</span>' + escapeHtml(t("tagTimed")) + "</span>";
-    } else if (q.highRisk) {
-      tagHtml = '<span class="quest-row-tag tag-highrisk"><span class="tag-glyph" aria-hidden="true">🔥</span>' + escapeHtml(t("tagHighRisk")) + "</span>";
-    } else if (q.missable) {
-      tagHtml = '<span class="quest-row-tag tag-missable"><span class="tag-glyph" aria-hidden="true">⚠</span>' + escapeHtml(t("tagMissable")) + "</span>";
-    } else if (q.category === "main") {
-      tagHtml = '<span class="quest-row-tag tag-main"><span class="tag-glyph" aria-hidden="true">♛</span>' + escapeHtml(t("tagMain")) + "</span>";
+      tagHtml = '<span class="badge-pill badge-timed">' + escapeHtml(t("tagTimed")) + "</span>";
+    } else if (q.missable || q.highRisk) {
+      tagHtml = '<span class="badge-pill badge-missable">' + escapeHtml(t("tagMissable")) + "</span>";
     }
 
     var enPart = state.showEnglish && q.titleEn
-      ? ' <span class="quest-row-en">(' + escapeHtml(q.titleEn) + ")</span>"
+      ? '<span class="quest-row-en">' + escapeHtml(q.titleEn) + "</span>"
       : "";
-
-    var hasPersonalNote = Boolean((state.notes[q.id] || "").trim());
-    var noteDot = hasPersonalNote ? '<span class="quest-note-indicator" title="' + escapeHtml(t("noteIndicatorTitle")) + '">✎</span>' : "";
 
     return (
       '<div class="' + classes.join(" ") + '" id="row-' + escapeHtml(q.id) + '" data-select-quest="' + escapeHtml(q.id) + '">' +
-      '<input type="checkbox" class="quest-checkbox" id="chk-' + escapeHtml(q.id) + '" data-toggle-id="' + escapeHtml(q.id) + '" ' + (checked ? "checked" : "") + ' aria-label="' + escapeHtml(t("checkboxAria")(q.titlePt)) + '" />' +
-      '<div class="quest-row-body">' +
       '<div class="quest-row-top">' +
-      '<div class="quest-row-title-wrap">' +
-      '<span class="quest-num">' + num + "</span>" +
-      '<span class="quest-row-title">' + escapeHtml(q.titlePt) + enPart + "</span>" +
-      noteDot +
+      '<div class="quest-row-left">' +
+      '<button type="button" class="quest-check-btn" id="chk-' + escapeHtml(q.id) + '" data-toggle-id="' + escapeHtml(q.id) + '" aria-pressed="' + (checked ? "true" : "false") + '" aria-label="' + escapeHtml(t("checkboxAria")(q.titlePt)) + '">' +
+      (checked ? ICONS.checkCircleFilled : ICONS.circleOutline) +
+      "</button>" +
+      '<div class="quest-row-title-block">' +
+      '<span class="quest-row-title">' + num + " · " + escapeHtml(q.titlePt) + "</span>" +
+      enPart +
+      "</div>" +
       "</div>" +
       tagHtml +
       "</div>" +
       '<div class="quest-row-sub">' + escapeHtml(q.shortGiver || q.giver) + "</div>" +
-      "</div>" +
       "</div>"
     );
   }
@@ -568,16 +620,19 @@
 
     if (allSafe) {
       return (
-        '<div class="checkpoint-inline is-safe" id="' + escapeHtml(w.id) + '">' +
-        '<h4 class="checkpoint-inline-title"><span aria-hidden="true">✓</span> ' + escapeHtml(w.title) + "</h4>" +
-        '<span class="checkpoint-inline-count">' + escapeHtml(t("checkpointSafe")) + "</span>" +
-        "</div>"
+        '<article class="checkpoint-inline is-safe" id="' + escapeHtml(w.id) + '">' +
+        '<div class="checkpoint-inline-head">' +
+        '<h4 class="checkpoint-inline-title">' + escapeHtml(w.title) + "</h4>" +
+        '<span class="checkpoint-safe-icon">' + ICONS.checkCircleFilled + "</span>" +
+        "</div>" +
+        '<p class="checkpoint-inline-body">' + escapeHtml(t("checkpointSafe")) + "</p>" +
+        "</article>"
       );
     }
 
     var countText = hasGuards
       ? t("checkpointMissing")(pendingGuards.length, guards.length)
-      : "";
+      : w.body;
 
     var linksHtml = hasGuards
       ? '<div class="checkpoint-inline-links">' +
@@ -594,14 +649,14 @@
       : "";
 
     return (
-      '<div class="checkpoint-inline severity-' + escapeHtml(w.severity || "critical") + '" id="' + escapeHtml(w.id) + '">' +
+      '<article class="checkpoint-inline" id="' + escapeHtml(w.id) + '">' +
       '<div class="checkpoint-inline-head">' +
-      '<h4 class="checkpoint-inline-title"><span class="checkpoint-glyph" aria-hidden="true">⚠</span> ' + escapeHtml(w.title) + "</h4>" +
-      (countText ? '<span class="checkpoint-inline-count">' + escapeHtml(countText) + "</span>" : "") +
+      '<h4 class="checkpoint-inline-title">' + escapeHtml(w.title) + "</h4>" +
+      '<span class="checkpoint-warn-icon">' + ICONS.warning + "</span>" +
       "</div>" +
-      '<p class="checkpoint-inline-body">' + escapeHtml(w.body) + "</p>" +
+      '<p class="checkpoint-inline-body">' + escapeHtml(countText) + "</p>" +
       linksHtml +
-      "</div>"
+      "</article>"
     );
   }
 
@@ -614,7 +669,6 @@
     CAMPAIGN.stages.forEach(function (stage) {
       var stageQuests = stage.entries.filter(function (e) { return e.type === "quest"; });
       var stageDone = stageQuests.filter(function (q) { return isChecked(q.id); }).length;
-      var stagePct = calcPercent(stageDone, stageQuests.length);
 
       var visibleEntries = stage.entries.filter(function (entry) {
         if (entry.type === "quest") return matchesQuestFilter(entry);
@@ -625,11 +679,8 @@
 
       htmlParts.push(
         '<div class="chapter-divider" data-stage-id="' + escapeHtml(stage.id) + '">' +
-        '<div class="chapter-divider-row">' +
-        '<span class="chapter-title">' + escapeHtml(stage.title) + "</span>" +
+        '<span class="chapter-title">' + escapeHtml(stage.shortLabel || stage.title) + "</span>" +
         '<span class="chapter-count">' + stageDone + "/" + stageQuests.length + "</span>" +
-        "</div>" +
-        '<div class="chapter-mini-bar" aria-hidden="true"><div class="chapter-mini-fill" style="width:' + stagePct + '%"></div></div>' +
         "</div>"
       );
 
@@ -660,29 +711,26 @@
     var stage = stageByQuestId[q.id];
     var checked = isChecked(q.id);
 
-    var badgeHtml = "";
+    var stateBadgeHtml = "";
     if (q.timed) {
-      badgeHtml = '<span class="detail-badge badge-timed"><span aria-hidden="true">⏳</span> ' + escapeHtml(t("badgeTimed")) + "</span>";
-    } else if (q.highRisk) {
-      badgeHtml = '<span class="detail-badge badge-highrisk"><span aria-hidden="true">🔥</span> ' + escapeHtml(t("badgeHighRisk")) + "</span>";
-    } else if (q.missable) {
-      badgeHtml = '<span class="detail-badge badge-missable"><span aria-hidden="true">⚠</span> ' + escapeHtml(t("badgeMissable")) + "</span>";
-    } else if (q.category === "main") {
-      badgeHtml = '<span class="detail-badge badge-main"><span aria-hidden="true">♛</span> ' + escapeHtml(t("badgeMain")) + "</span>";
-    } else {
-      badgeHtml = '<span class="detail-badge badge-side"><span aria-hidden="true">❖</span> ' + escapeHtml(t("badgeSide")) + "</span>";
+      stateBadgeHtml = '<span class="badge-pill badge-timed">' + escapeHtml(t("tagTimed")) + "</span>";
+    } else if (q.missable || q.highRisk) {
+      stateBadgeHtml = '<span class="badge-pill badge-missable">' + escapeHtml(t("tagMissable")) + "</span>";
     }
 
-    var enTitleHtml = state.showEnglish && q.titleEn
-      ? '<div class="detail-title-en">' + escapeHtml(q.titleEn) + "</div>"
+    var subtitleParts = [];
+    if (state.showEnglish && q.titleEn) subtitleParts.push(q.titleEn);
+    if (q.shortGiver) subtitleParts.push(q.shortGiver);
+    var subtitleHtml = subtitleParts.length > 0
+      ? '<p class="detail-subtitle">' + escapeHtml(subtitleParts.join(" · ")) + "</p>"
       : "";
 
     var cutoffHtml = q.cutoffLabel
-      ? '<div class="alert-callout alert-cutoff">' +
-        '<div class="alert-icon" aria-hidden="true">⏳</div>' +
-        '<div class="alert-body">' +
-        '<div class="alert-heading">' + escapeHtml(t("headingCutoff")) + "</div>" +
-        '<div class="alert-text">' + escapeHtml(q.cutoffLabel) + "</div>" +
+      ? '<div class="detail-callout">' +
+        '<span class="callout-icon">' + ICONS.hourglass + "</span>" +
+        '<div class="callout-body">' +
+        '<span class="callout-title">' + escapeHtml(t("headingCutoff")) + "</span>" +
+        '<p class="callout-text">' + escapeHtml(q.cutoffLabel) + "</p>" +
         "</div>" +
         "</div>"
       : "";
@@ -702,10 +750,10 @@
         })
         .join("");
       prereqHtml =
-        '<div class="alert-callout alert-prereq">' +
-        '<div class="alert-icon" aria-hidden="true">⛓</div>' +
-        '<div class="alert-body">' +
-        '<div class="alert-heading">' + escapeHtml(t("headingPrereq")) + "</div>" +
+        '<div class="detail-callout is-prereq">' +
+        '<span class="callout-icon">' + ICONS.info + "</span>" +
+        '<div class="callout-body">' +
+        '<span class="callout-title">' + escapeHtml(t("headingPrereq")) + "</span>" +
         '<div class="prereq-links-row">' + links + "</div>" +
         "</div>" +
         "</div>";
@@ -714,26 +762,33 @@
     var prepareHtml = "";
     if (q.prepare && q.prepare.length > 0) {
       prepareHtml =
-        '<section class="codex-card card-prepare">' +
-        '<div class="detail-section-label"><span class="section-glyph" aria-hidden="true">◈</span> ' + escapeHtml(t("headingPrepare")) + "</div>" +
-        '<ul class="detail-prepare-list">' +
-        q.prepare.map(function (p) { return "<li>" + escapeHtml(p) + "</li>"; }).join("") +
-        "</ul>" +
-        "</section>";
+        '<div class="prepare-strip">' +
+        '<span class="prepare-label">' + escapeHtml(t("headingPrepare")) + "</span>" +
+        '<div class="prepare-items">' +
+        q.prepare.map(function (p) {
+          return (
+            '<span class="prepare-item">' +
+            '<span class="prepare-dot" aria-hidden="true">' + ICONS.diamond + "</span>" +
+            "<span>" + escapeHtml(p) + "</span>" +
+            "</span>"
+          );
+        }).join("") +
+        "</div>" +
+        "</div>";
     }
 
     var stepsHtml = "";
     if (q.steps && q.steps.length > 0) {
       var stepsHeading = q.guideStyle === "detailed" ? t("headingStepsDetailed") : t("headingStepsSimple");
       stepsHtml =
-        '<section class="codex-card card-steps">' +
-        '<div class="detail-section-label"><span class="section-glyph" aria-hidden="true">✦</span> ' + escapeHtml(stepsHeading) + "</div>" +
+        '<section class="steps-section">' +
+        '<h2 class="section-heading">' + escapeHtml(stepsHeading) + "</h2>" +
         '<ol class="detail-steps">' +
         q.steps.map(function (s, i) {
           return (
             "<li>" +
-            '<span class="step-medallion" aria-hidden="true">' + (i + 1) + "</span>" +
-            '<div class="step-text">' + escapeHtml(s) + "</div>" +
+            '<span class="step-badge" aria-hidden="true">' + (i + 1) + "</span>" +
+            '<p class="step-text">' + escapeHtml(s) + "</p>" +
             "</li>"
           );
         }).join("") +
@@ -744,113 +799,93 @@
     var pitfallsHtml = "";
     if (q.pitfalls && q.pitfalls.length > 0) {
       pitfallsHtml =
-        '<section class="alert-callout alert-pitfalls">' +
-        '<div class="alert-icon" aria-hidden="true">⚠</div>' +
-        '<div class="alert-body">' +
-        '<div class="alert-heading">' + escapeHtml(t("headingPitfalls")) + "</div>" +
-        '<ul class="detail-pitfalls">' +
+        '<div class="detail-callout is-pitfall">' +
+        '<span class="callout-icon">' + ICONS.warning + "</span>" +
+        '<div class="callout-body">' +
+        '<span class="callout-title">' + escapeHtml(t("headingPitfalls")) + "</span>" +
+        '<ul class="callout-list">' +
         q.pitfalls.map(function (pt) { return "<li>" + escapeHtml(pt) + "</li>"; }).join("") +
         "</ul>" +
         "</div>" +
-        "</section>";
+        "</div>";
     }
 
-    var itemsHtml = "";
+    var rewardsHtml = "";
     if (q.items && q.items.length > 0) {
-      itemsHtml =
-        '<section class="codex-side-card">' +
-        '<div class="side-card-label"><span aria-hidden="true">◈</span> ' + escapeHtml(t("headingItems")) + "</div>" +
-        '<div class="detail-items">' +
+      rewardsHtml =
+        '<div class="meta-rewards-list">' +
         q.items.map(function (it) {
-          return '<span class="item-chip"><span class="chip-gem" aria-hidden="true">✦</span>' + escapeHtml(it) + "</span>";
+          return '<span class="meta-reward-highlight">✦ ' + escapeHtml(it) + "</span>";
         }).join("") +
-        "</div>" +
-        "</section>";
+        "</div>";
+    } else {
+      rewardsHtml = '<span class="meta-sub">' + escapeHtml(q.summary || t("metaRewardsEmpty")) + "</span>";
     }
-
-    var noteText = state.notes[q.id] || "";
-    var hasNote = noteText.trim().length > 0;
-    var noteOpen = Boolean(ui.openNotes[q.id] || hasNote);
 
     var prevQuest = idx > 1 ? allQuests[idx - 2] : null;
     var nextQuest = idx < allQuests.length ? allQuests[idx] : null;
-
     var animClass = animateTransition ? " detail-animate" : "";
 
     content.innerHTML =
       '<div class="detail-shell' + animClass + '">' +
-      // HERO HEADER CARD
-      '<header class="detail-hero-card ' + (checked ? "is-quest-done" : "") + '">' +
-      '<div class="detail-eyebrow">' +
-      '<span class="eyebrow-crumb">' + escapeHtml(t("questWord")) + " <strong>" + String(idx).padStart(2, "0") + "</strong> " + escapeHtml(t("ofWord")) + " " + allQuests.length + " · " + escapeHtml(stage ? stage.shortLabel : "") + "</span>" +
-      badgeHtml +
+      // Clean Header
+      '<header class="detail-hero">' +
+      '<div class="detail-eyebrow-row">' +
+      '<span class="detail-eyebrow">' + escapeHtml((stage ? stage.shortLabel + " · " : "") + t("questWord") + " " + String(idx).padStart(2, "0") + " " + t("ofWord") + " " + allQuests.length) + "</span>" +
+      stateBadgeHtml +
       "</div>" +
-      '<div class="detail-hero-main">' +
-      '<div class="detail-hero-titles">' +
       '<h1 class="detail-title">' + escapeHtml(q.titlePt) + "</h1>" +
-      enTitleHtml +
-      "</div>" +
-      '<button type="button" class="btn-complete-toggle ' + (checked ? "is-done" : "") + '" data-toggle-detail-id="' + escapeHtml(q.id) + '">' +
-      '<span class="btn-complete-icon" aria-hidden="true">' + (checked ? "✓" : "○") + "</span>" +
-      "<span>" + escapeHtml(checked ? t("btnCompleted") : t("btnMarkComplete")) + "</span>" +
-      "</button>" +
-      "</div>" +
+      subtitleHtml +
       "</header>" +
 
-      // TWO-COLUMN INTERNAL GRID (stacks cleanly on narrow containers)
-      '<div class="detail-grid">' +
-      '<div class="detail-col-main">' +
       cutoffHtml +
       prereqHtml +
       prepareHtml +
       stepsHtml +
       pitfallsHtml +
-      "</div>" +
 
-      '<div class="detail-col-side">' +
-      // METADATA CARD: WHERE TO START + WIKI
-      '<section class="codex-side-card">' +
-      '<div class="side-card-label"><span aria-hidden="true">❖</span> ' + escapeHtml(t("headingWhereToStart")) + "</div>" +
-      '<p class="detail-giver-text">' + escapeHtml(q.giver) + "</p>" +
-      (q.summary ? '<p class="detail-summary-hint">' + escapeHtml(q.summary) + "</p>" : "") +
-      '<div class="side-card-divider"></div>' +
-      '<a class="wiki-link" href="' + escapeHtml(q.wikiUrl) + '" target="_blank" rel="noopener noreferrer">' +
+      // Quest Details & Rewards (replaces Personal Notes)
+      '<section class="details-section">' +
+      '<h2 class="section-heading">' + escapeHtml(t("headingDetails")) + "</h2>" +
+      '<div class="details-grid">' +
+      '<div class="detail-meta-card">' +
+      '<span class="meta-label">' + escapeHtml(t("metaRegionLabel")) + "</span>" +
+      '<span class="meta-value">' + escapeHtml(stage ? stage.shortLabel : "") + "</span>" +
+      '<span class="meta-sub">' + escapeHtml(q.shortGiver || "") + "</span>" +
+      '<a class="wiki-inline-link" href="' + escapeHtml(q.wikiUrl) + '" target="_blank" rel="noopener noreferrer">' +
       "<span>" + escapeHtml(t("wikiLinkText")) + "</span>" +
-      '<span aria-hidden="true">↗</span>' +
+      ICONS.externalLink +
       "</a>" +
+      "</div>" +
+
+      '<div class="detail-meta-card">' +
+      '<span class="meta-label">' + escapeHtml(t("metaContactLabel")) + "</span>" +
+      '<span class="meta-value">' + escapeHtml(q.giver) + "</span>" +
+      (q.summary ? '<span class="meta-sub">' + escapeHtml(q.summary) + "</span>" : "") +
+      "</div>" +
+
+      '<div class="detail-meta-card">' +
+      '<span class="meta-label">' + escapeHtml(t("metaRewardsLabel")) + "</span>" +
+      rewardsHtml +
+      "</div>" +
+      "</div>" +
       "</section>" +
 
-      itemsHtml +
-
-      // PERSONAL NOTES CARD
-      '<section class="codex-side-card card-journal">' +
-      '<div class="journal-head">' +
-      '<div class="side-card-label"><span aria-hidden="true">✎</span> ' + escapeHtml(t("headingJournal")) + "</div>" +
-      '<button type="button" class="note-toggle-btn ' + (hasNote ? "has-note" : "") + '" data-note-toggle="' + escapeHtml(q.id) + '">' +
-      escapeHtml(hasNote ? t("noteSavedLabel") : (noteOpen ? t("noteCloseLabel") : t("noteAddLabel"))) +
-      "</button>" +
-      "</div>" +
-      (noteOpen
-        ? ""
-        : '<p class="journal-placeholder">' + escapeHtml(t("notePlaceholderHint")) + "</p>") +
-      '<div class="detail-note-box ' + (noteOpen ? "" : "hidden") + '" id="detail-note-box">' +
-      '<textarea class="quest-note-input" data-note-input="' + escapeHtml(q.id) + '" placeholder="' + escapeHtml(t("noteTextareaPlaceholder")) + '">' +
-      escapeHtml(noteText) +
-      "</textarea>" +
-      "</div>" +
-      "</section>" +
-      "</div>" +
-      "</div>" +
-
-      // SEQUENTIAL FOOTER NAV
-      '<nav class="detail-nav-row" aria-label="' + escapeHtml(t("seqNavAria")) + '">' +
+      // Bottom Quest Actions Bar
+      '<nav class="detail-actions-bar" aria-label="' + escapeHtml(t("seqNavAria")) + '">' +
       '<button type="button" class="btn-seq prev" ' + (prevQuest ? 'data-select-seq="' + escapeHtml(prevQuest.id) + '"' : "disabled") + ">" +
-      '<span class="seq-dir">' + escapeHtml(t("seqPrevLabel")) + "</span>" +
-      '<span class="seq-name">' + escapeHtml(prevQuest ? prevQuest.titlePt : t("seqStartFallback")) + "</span>" +
+      ICONS.arrowBack +
+      "<span>" + escapeHtml(t("seqPrevLabel")) + "</span>" +
       "</button>" +
+
+      '<button type="button" class="btn-complete-primary ' + (checked ? "is-done" : "") + '" data-toggle-detail-id="' + escapeHtml(q.id) + '">' +
+      ICONS.checkCircleFilled +
+      "<span>" + escapeHtml(checked ? t("btnCompleted") : t("btnMarkComplete")) + "</span>" +
+      "</button>" +
+
       '<button type="button" class="btn-seq next" ' + (nextQuest ? 'data-select-seq="' + escapeHtml(nextQuest.id) + '"' : "disabled") + ">" +
-      '<span class="seq-dir">' + escapeHtml(t("seqNextLabel")) + "</span>" +
-      '<span class="seq-name">' + escapeHtml(nextQuest ? nextQuest.titlePt : t("seqEndFallback")) + "</span>" +
+      "<span>" + escapeHtml(t("seqNextLabel")) + "</span>" +
+      ICONS.arrowForward +
       "</button>" +
       "</nav>" +
       "</div>";
@@ -861,43 +896,70 @@
     document.getElementById("pc-intro").textContent = CAMPAIGN.portcrystals.intro;
 
     document.getElementById("portcrystals-container").innerHTML = portcrystalItems
-      .map(function (pc) {
+      .map(function (pc, idx) {
         var checked = isChecked(pc.id);
-        var cls = ["crystal-row"];
-        if (pc.missable) cls.push("is-missable");
+        var cls = ["crystal-card"];
         if (checked) cls.push("is-checked");
+        if (idx === portcrystalItems.length - 1 && portcrystalItems.length % 2 === 1) {
+          cls.push("is-span-full");
+        }
 
         var tag = pc.missable
-          ? '<span class="quest-row-tag tag-missable"><span class="tag-glyph" aria-hidden="true">⚠</span>' + escapeHtml(t("tagMissable")) + "</span>"
-          : '<span class="quest-row-tag tag-safe"><span class="tag-glyph" aria-hidden="true">❖</span>' + escapeHtml(t("tagSafe")) + "</span>";
+          ? '<span class="badge-pill badge-missable">' + escapeHtml(t("tagMissable")) + "</span>"
+          : "";
 
         return (
-          '<article class="' + cls.join(" ") + '">' +
-          '<input type="checkbox" class="quest-checkbox" id="chk-' + escapeHtml(pc.id) + '" data-toggle-id="' + escapeHtml(pc.id) + '" ' + (checked ? "checked" : "") + ' aria-label="' + escapeHtml(t("checkboxAria")(pc.titlePt)) + '" />' +
-          '<div class="crystal-body">' +
-          '<div class="crystal-row-top">' +
-          '<label for="chk-' + escapeHtml(pc.id) + '" class="crystal-row-title">' + escapeHtml(pc.titlePt) + "</label>" +
+          '<button type="button" class="' + cls.join(" ") + '" id="chk-' + escapeHtml(pc.id) + '" data-toggle-id="' + escapeHtml(pc.id) + '" aria-pressed="' + (checked ? "true" : "false") + '" aria-label="' + escapeHtml(t("checkboxAria")(pc.titlePt)) + '">' +
+          '<div class="crystal-card-left">' +
+          '<span class="crystal-check-icon">' + (checked ? ICONS.checkCircleFilled : ICONS.circleOutline) + "</span>" +
+          '<div class="crystal-card-copy">' +
+          '<span class="crystal-card-title">' + escapeHtml(pc.titlePt) + "</span>" +
+          '<span class="crystal-card-desc">' + escapeHtml(pc.summary) + "</span>" +
+          "</div>" +
+          "</div>" +
           tag +
-          "</div>" +
-          '<p class="crystal-desc">' + escapeHtml(pc.summary) + "</p>" +
-          "</div>" +
-          "</article>"
+          "</button>"
         );
       })
       .join("");
 
-    var fixedContainer = document.getElementById("fixed-crystals-container");
-    if (fixedContainer && CAMPAIGN.portcrystals.fixedItems) {
-      fixedContainer.innerHTML = CAMPAIGN.portcrystals.fixedItems
-        .map(function (fx) {
-          return (
-            '<div class="fixed-crystal-row">' +
-            '<div class="fixed-crystal-name"><span aria-hidden="true">🔮</span> ' + escapeHtml(fx.name) + "</div>" +
-            '<p class="fixed-crystal-desc">' + escapeHtml(fx.desc) + "</p>" +
-            "</div>"
-          );
-        })
-        .join("");
+    var fixedAll = CAMPAIGN.portcrystals.fixedItems || [];
+    var fixedLocations = fixedAll.slice(0, 7);
+    var placementPriorities = fixedAll.slice(7);
+
+    var fixedEl = document.getElementById("fixed-crystals-list");
+    if (fixedEl) {
+      fixedEl.innerHTML =
+        '<ul class="crystals-compact-list">' +
+        fixedLocations
+          .map(function (fx, idx) {
+            var accentCls = idx === fixedLocations.length - 1 ? " is-accent" : "";
+            return (
+              '<li class="crystals-compact-item' + accentCls + '">' +
+              '<strong class="crystals-item-key">' + escapeHtml(fx.name) + "</strong>" +
+              '<span class="crystals-item-val"> — ' + escapeHtml(fx.desc) + "</span>" +
+              "</li>"
+            );
+          })
+          .join("") +
+        "</ul>";
+    }
+
+    var placeEl = document.getElementById("placement-priorities-list");
+    if (placeEl) {
+      placeEl.innerHTML =
+        '<ul class="crystals-compact-list">' +
+        placementPriorities
+          .map(function (fx) {
+            return (
+              '<li class="crystals-compact-item">' +
+              '<strong class="crystals-item-key">' + escapeHtml(fx.name) + "</strong>" +
+              '<span class="crystals-item-val"> — ' + escapeHtml(fx.desc) + "</span>" +
+              "</li>"
+            );
+          })
+          .join("") +
+        "</ul>";
     }
   }
 
@@ -909,6 +971,9 @@
   }
 
   function switchTab(tabName) {
+    if (tabName === "campaign" || tabName === "crystals") {
+      ui.lastMainTab = tabName;
+    }
     ui.activeTab = tabName;
     closeMobileDetail();
 
@@ -918,20 +983,30 @@
       btn.setAttribute("aria-selected", active ? "true" : "false");
     });
 
+    var optBtn = document.getElementById("btn-options");
+    if (optBtn) {
+      var isOpt = tabName === "options";
+      optBtn.classList.toggle("active", isOpt);
+      optBtn.setAttribute("aria-expanded", isOpt ? "true" : "false");
+    }
+
     document.getElementById("tab-campaign").classList.toggle("hidden", tabName !== "campaign");
     document.getElementById("tab-crystals").classList.toggle("hidden", tabName !== "crystals");
+    document.getElementById("tab-options").classList.toggle("hidden", tabName !== "options");
   }
 
   function setFilterMode(mode) {
     ui.filter = mode;
     document.querySelectorAll("[data-filter]").forEach(function (b) {
-      b.classList.toggle("active", b.getAttribute("data-filter") === mode);
+      var active = b.getAttribute("data-filter") === mode;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
     });
     renderCampaignList();
   }
 
   function openMobileDetailIfNeeded() {
-    if (window.innerWidth < 920) {
+    if (window.innerWidth < 960) {
       ui.mobileDetailOpen = true;
       document.body.classList.add("mobile-detail-open");
       var pane = document.getElementById("detail-pane");
@@ -972,9 +1047,7 @@
       ui.search = "";
       document.getElementById("campaign-search").value = "";
       document.getElementById("campaign-search-clear").classList.add("hidden");
-      document.querySelectorAll("[data-filter]").forEach(function (btn) {
-        btn.classList.toggle("active", btn.getAttribute("data-filter") === "all");
-      });
+      setFilterMode("all");
     }
 
     switchTab("campaign");
@@ -1042,6 +1115,22 @@
     reader.readAsText(file, "UTF-8");
   }
 
+  function setupDialogFallback(dialog) {
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+    var pressedOutside = false;
+    function isOutside(e) {
+      var r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    }
+    dialog.addEventListener("pointerdown", function (e) {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener("pointerup", function (e) {
+      if (pressedOutside && isOutside(e)) dialog.close();
+      pressedOutside = false;
+    });
+  }
+
   function bindEvents() {
     document.querySelectorAll(".lang-btn[data-lang]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1055,60 +1144,30 @@
       });
     });
 
-    var hudMissBtn = document.getElementById("btn-hud-missables");
-    if (hudMissBtn) {
-      hudMissBtn.addEventListener("click", function () {
-        switchTab("campaign");
-        var nextFilter = ui.filter === "missable" ? "all" : "missable";
-        setFilterMode(nextFilter);
-      });
-    }
+    document.getElementById("btn-options").addEventListener("click", function () {
+      if (ui.activeTab === "options") {
+        switchTab(ui.lastMainTab || "campaign");
+      } else {
+        switchTab("options");
+      }
+    });
+
+    document.getElementById("btn-options-back").addEventListener("click", function () {
+      switchTab(ui.lastMainTab || "campaign");
+    });
 
     document.getElementById("btn-detail-back").addEventListener("click", function () {
       closeMobileDetail();
-    });
-
-    var optBtn = document.getElementById("btn-options");
-    var optMenu = document.getElementById("options-menu");
-    optBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var hidden = optMenu.classList.toggle("hidden");
-      optBtn.setAttribute("aria-expanded", hidden ? "false" : "true");
-    });
-
-    document.addEventListener("click", function (e) {
-      if (!optMenu.classList.contains("hidden") && !e.target.closest(".options-wrap")) {
-        optMenu.classList.add("hidden");
-        optBtn.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    var introModal = document.getElementById("intro-modal");
-    document.getElementById("opt-intro").addEventListener("click", function () {
-      optMenu.classList.add("hidden");
-      optBtn.setAttribute("aria-expanded", "false");
-      introModal.classList.remove("hidden");
-    });
-    document.getElementById("btn-intro-close").addEventListener("click", function () {
-      introModal.classList.add("hidden");
-    });
-    introModal.addEventListener("click", function (e) {
-      if (e.target === introModal) introModal.classList.add("hidden");
-    });
-
-    document.addEventListener("change", function (e) {
-      var target = e.target;
-      if (target && target.matches && target.matches('input[type="checkbox"][data-toggle-id]')) {
-        var id = target.getAttribute("data-toggle-id");
-        toggleItemChecked(id, target.checked);
-      }
     });
 
     document.addEventListener("click", function (e) {
       var target = e.target;
       if (!target || !target.closest) return;
 
-      if (target.matches && target.matches('input[type="checkbox"][data-toggle-id]')) {
+      var toggleBtn = target.closest("[data-toggle-id]");
+      if (toggleBtn) {
+        e.stopPropagation();
+        toggleItemChecked(toggleBtn.getAttribute("data-toggle-id"));
         return;
       }
 
@@ -1136,51 +1195,7 @@
       var rowEl = target.closest("[data-select-quest]");
       if (rowEl) {
         selectQuest(rowEl.getAttribute("data-select-quest"), true);
-        return;
       }
-
-      var noteBtn = target.closest("[data-note-toggle]");
-      if (noteBtn) {
-        var nqid = noteBtn.getAttribute("data-note-toggle");
-        var hasSaved = Boolean((state.notes[nqid] || "").trim());
-        var currentlyOpen = Boolean(ui.openNotes[nqid] || hasSaved);
-        if (hasSaved && !ui.openNotes[nqid]) {
-          // Focus existing open textarea
-          ui.openNotes[nqid] = true;
-          var existingTa = document.querySelector("#detail-note-box textarea");
-          if (existingTa) existingTa.focus();
-          return;
-        }
-        ui.openNotes[nqid] = !currentlyOpen;
-        renderDetailPane(false);
-        if (ui.openNotes[nqid]) {
-          var ta = document.querySelector("#detail-note-box textarea");
-          if (ta) ta.focus();
-        }
-      }
-    });
-
-    document.addEventListener("input", function (e) {
-      var target = e.target;
-      if (!target || !target.matches || !target.matches("[data-note-input]")) return;
-      var qid = target.getAttribute("data-note-input");
-      var val = target.value;
-      if (val.trim() === "") {
-        delete state.notes[qid];
-      } else {
-        state.notes[qid] = val;
-      }
-      var toggleBtn = document.querySelector('[data-note-toggle="' + qid + '"]');
-      if (toggleBtn) {
-        var hasNote = val.trim().length > 0;
-        toggleBtn.classList.toggle("has-note", hasNote);
-        toggleBtn.textContent = hasNote ? t("noteSavedLabel") : t("noteCloseLabel");
-      }
-      renderCampaignList();
-      clearTimeout(noteSaveTimer);
-      noteSaveTimer = setTimeout(function () {
-        saveState(t("noteSavedPrefix") + " " + formatTime());
-      }, 250);
     });
 
     var cSearch = document.getElementById("campaign-search");
@@ -1218,15 +1233,11 @@
     });
 
     document.getElementById("btn-export").addEventListener("click", function () {
-      optMenu.classList.add("hidden");
-      optBtn.setAttribute("aria-expanded", "false");
       exportProgress();
     });
 
     var fileInput = document.getElementById("file-import");
     document.getElementById("btn-import").addEventListener("click", function () {
-      optMenu.classList.add("hidden");
-      optBtn.setAttribute("aria-expanded", "false");
       fileInput.value = "";
       fileInput.click();
     });
@@ -1237,22 +1248,30 @@
     });
 
     var resetModal = document.getElementById("reset-modal");
+    setupDialogFallback(resetModal);
+
     document.getElementById("btn-reset").addEventListener("click", function () {
-      optMenu.classList.add("hidden");
-      optBtn.setAttribute("aria-expanded", "false");
-      resetModal.classList.remove("hidden");
+      if (typeof resetModal.showModal === "function") {
+        resetModal.showModal();
+      } else {
+        resetModal.setAttribute("open", "");
+      }
     });
-    document.getElementById("btn-reset-cancel").addEventListener("click", function () {
-      resetModal.classList.add("hidden");
-    });
-    resetModal.addEventListener("click", function (e) {
-      if (e.target === resetModal) resetModal.classList.add("hidden");
-    });
+
+    function closeResetModal() {
+      if (typeof resetModal.close === "function" && resetModal.open) {
+        resetModal.close();
+      } else {
+        resetModal.removeAttribute("open");
+      }
+    }
+
+    document.getElementById("btn-reset-cancel").addEventListener("click", closeResetModal);
 
     document.getElementById("btn-reset-checks").addEventListener("click", function () {
       state.checked = {};
       ui.selectedQuestId = pickInitialQuestId();
-      resetModal.classList.add("hidden");
+      closeResetModal();
       saveState(t("checksClearedPrefix") + " " + formatTime());
       refreshAllDynamicViews(true);
     });
@@ -1260,19 +1279,14 @@
     document.getElementById("btn-reset-all").addEventListener("click", function () {
       state.checked = {};
       state.notes = {};
-      ui.openNotes = {};
       ui.selectedQuestId = pickInitialQuestId();
-      resetModal.classList.add("hidden");
+      closeResetModal();
       saveState(t("resetDonePrefix") + " " + formatTime());
       refreshAllDynamicViews(true);
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        optMenu.classList.add("hidden");
-        optBtn.setAttribute("aria-expanded", "false");
-        introModal.classList.add("hidden");
-        resetModal.classList.add("hidden");
+      if (e.key === "Escape" && ui.mobileDetailOpen) {
         closeMobileDetail();
       }
     });
@@ -1280,14 +1294,18 @@
 
   // Boot
   loadState();
-  var queryLang = readQueryLangOverride();
-  if (queryLang) state.lang = queryLang;
+  var qp = readQueryParams();
+  if (qp.lang) state.lang = qp.lang;
   rebuildCampaignIndex();
   ui.selectedQuestId = pickInitialQuestId();
   applyStaticTranslations();
-  renderIntroModalContent();
+  renderRulesContent();
   bindEvents();
   refreshAllDynamicViews(false);
+
+  if (qp.tab) {
+    switchTab(qp.tab);
+  }
 
   if (!storageBlocked && state.lastSaved) {
     updateAutosaveIndicator(true, t("savedPrefix") + " " + formatTime(state.lastSaved));
