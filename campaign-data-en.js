@@ -1967,89 +1967,66 @@ window.DD2_CAMPAIGN_EN = {
   ],
 
   portcrystals: {
-    title: "Portable Portcrystals (7 in 1st Playthrough)",
-    intro: "You can place up to 10 portable Portcrystals across the map (and pick them up anytime to relocate). The world already has 6 fixed Portcrystals during the main campaign (+ 3 more in the Post-Game), and the Eternal Ferrystone (infinite fast travel) is automatically given by Captain Brant during 'Seat of the Sovran'. Never try to forge Portcrystals at Ibrahim's — the copy turns into a useless fake 'Partcrystal'.",
+    title: "Portable Portcrystals",
+    intro: "7 portable Portcrystals in your 1st run (max 10 placed). Brant gives the Eternal Ferrystone in 'Seat of the Sovran'. Never forge them at Ibrahim's.",
     items: [
       {
         id: "pc-monster-culling",
-        titlePt: "1. Captain Brant's Reward — 'Monster Culling'",
+        titlePt: "1 · Monster Culling",
         missable: false,
-        summary: "Automatically given by Captain Brant in Vernworth upon completing the main quest 'Monster Culling' (Act 2)."
+        summary: "Reward from Captain Brant upon completion (Act 2)."
       },
       {
         id: "pc-elves",
-        titlePt: "2. Elven Quest — 'A Trial of Archery'",
+        titlePt: "2 · A Trial of Archery",
         missable: true,
-        summary: "MISSABLE: Complete 'Gift of the Bow', then rescue Doireann from the Ogre in the Ancestral Chamber during 'A Trial of Archery' (speak with Taliesin in Sacred Arbor)."
+        summary: "Rescue Doireann and speak with Taliesin (Sacred Arbor)."
       },
       {
         id: "pc-griffin-nest",
-        titlePt: "3. Forested Griffin's Nest (Misty Marshes)",
+        titlePt: "3 · Griffin's Nest",
         missable: false,
-        summary: "Lying on the ground inside the Griffin's Nest on the south/southwest edge of Misty Marshes — right beside the area where you rescue Ser Gregor in 'Till Death Do Us Part'."
+        summary: "On the ground in the nest, south of Misty Marshes."
       },
       {
         id: "pc-brant",
-        titlePt: "4. Captain Brant's Reward — 'Feast of Deception'",
+        titlePt: "4 · Feast of Deception",
         missable: false,
-        summary: "Automatically handed to you by Captain Brant at night in Vernworth's tavern after completing the coronation in 'Feast of Deception' (end of Act 2)."
+        summary: "Reward from Captain Brant after the coronation (Act 2)."
       },
       {
         id: "pc-sphinx-madness",
-        titlePt: "5. The Sphinx — Riddle of Madness (Mountain Shrine)",
+        titlePt: "5 · Sphinx — Madness",
         missable: true,
-        summary: "MISSABLE: At the Mountain Shrine, solve the Sphinx's 2nd riddle ('Riddle of Madness' — place your own Main Pawn on the pedestal) and open the chest."
+        summary: "2nd riddle at Mountain Shrine (place your Main Pawn)."
       },
       {
         id: "pc-sphinx-conviction",
-        titlePt: "6. The Sphinx — Riddle of Conviction (Duplicating 1 Portcrystal)",
+        titlePt: "6 · Sphinx — Conviction",
         missable: true,
-        summary: "MISSABLE: On the 4th riddle ('Riddle of Conviction'), hand her 1 portable Portcrystal (use the one you just won in Riddle 2!) — she returns the original AND puts a working duplicate in the chest."
+        summary: "4th riddle: hand over 1 Portcrystal to duplicate it."
       },
       {
         id: "pc-dragonforged",
-        titlePt: "7. The Dragonforged's Shop (20 Wyrmslife Crystals)",
+        titlePt: "7 · The Dragonforged",
         missable: false,
-        summary: "Sold for 20x Wyrmslife Crystal at The Dragonforged's cave in Bay Wayside Shrine (northeast of Bakbattahl, visited in Act 4)."
+        summary: "Shop at Bay Wayside Shrine (20 Wyrmslife Crystals)."
       }
     ],
     fixedItems: [
-      {
-        name: "Fixed 1 · Melve",
-        desc: "By the stables next to Ulrika's House. Simply touch it once when visiting the village in Act 1."
-      },
-      {
-        name: "Fixed 2 · Vernworth (Capital)",
-        desc: "Outside the Vermund Grand Riftstone building. Activate it as soon as you reach the capital."
-      },
-      {
-        name: "Fixed 3 · Harve Village (Southwest Coast)",
-        desc: "On the southwest tip of Harve Village, right near the beach."
-      },
-      {
-        name: "Fixed 4 · Checkpoint Rest Town",
-        desc: "In the center of the border town, south of the inn and near the Riftstone."
-      },
-      {
-        name: "Fixed 5 · Bakbattahl (Battahl Capital)",
-        desc: "On the main avenue near the Mercantile Ward, just past the entrance. Do not spend a portable here."
-      },
-      {
-        name: "Fixed 6 · Volcanic Island Camp",
-        desc: "Just south of the camp's north entrance, between two ballistae. Do not spend a portable here."
-      },
-      {
-        name: "Post-Game Fixed · Unmoored World",
-        desc: "Seafloor Shrine (east of the shrine — activate this first!), Sacred Arbor (north side — NOT fixed before the Post-Game!), and Agamen Volcanic Island (southeast coastal trail)."
-      },
-      {
-        name: "Place First · High Priority",
-        desc: "1st Sacred Arbor (no fixed crystal in normal play and no oxcart); 2nd Mountain Shrine / Ancient Battleground (Sphinx Part 1 & Hugo's rescue); 3rd Frontier Shrine (Sphinx Part 2)."
-      },
-      {
-        name: "Place Next · Late-Game Support",
-        desc: "4th Excavation Site (far southeast, useful in the endgame & evacuation); 5th Windwalker's Home / Caliginous Depths (Gautstafr's Dwarven Smithing & Medusa); 6th Bay Wayside Shrine (The Dragonforged) or The Nameless Village."
-      }
+      { name: "Melve", desc: "stables beside Ulrika's House" },
+      { name: "Vernworth", desc: "outside the Grand Riftstone" },
+      { name: "Harve Village", desc: "southwest tip near the beach" },
+      { name: "Checkpoint Rest Town", desc: "center, near the Riftstone" },
+      { name: "Bakbattahl", desc: "main avenue (Mercantile Ward)" },
+      { name: "Volcanic Island Camp", desc: "north entrance, between ballistae" },
+      { name: "+ 3 in Post-Game", desc: "Seafloor Shrine, Sacred Arbor & Agamen" },
+      { name: "1. Sacred Arbor", desc: "no fixed crystal or oxcart" },
+      { name: "2. Mountain Shrine", desc: "Sphinx (Part 1) & Ancient Battleground" },
+      { name: "3. Frontier Shrine", desc: "Sphinx (Part 2)" },
+      { name: "4. Excavation Site", desc: "far southeast & evacuation" },
+      { name: "5. Windwalker's Home", desc: "Dwarven Smithing & Medusa" },
+      { name: "6. Bay Wayside or Nameless Village", desc: "The Dragonforged / far east" }
     ]
   }
 };
